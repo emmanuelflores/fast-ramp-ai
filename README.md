@@ -1,10 +1,10 @@
-# FastRamp AI
+# Fast Ramp AI
 
 An AI tool that helps experienced professionals get up to speed in new roles, businesses and technologies, building on their existing expertise and learning through practical experience.
 
-When a new role or technology demands results before you have the full picture, experience is an asset, but it does not remove the need to learn. FastRamp brings learning into the work: identify what you already know, investigate gaps, practise on a realistic task and make your own informed decision.
+When a new role or technology demands results before you have the full picture, experience is an asset, but it does not remove the need to learn. Fast Ramp brings learning into the work: identify what you already know, investigate gaps, practise on a realistic task and make your own informed decision.
 
-I built FastRamp AI after using Claude Code in my own professional learning and executive preparation. I wanted to build on experience rather than repeat familiar material, and to learn by working through practical problems. This release makes a small, reusable version of that approach available through three fictional cases.
+I built Fast Ramp AI after using Claude Code in my own professional learning and executive preparation. I wanted to build on experience rather than repeat familiar material, and to learn by working through practical problems. This release makes a small, reusable version of that approach available through three fictional cases.
 
 ## Who it is for
 
@@ -25,7 +25,7 @@ Experienced executives, consultants and professionals who need to learn while de
 - Gives you a prompt for independent review and a matched-input conventional assistant comparison.
 - Leaves the final recommendation and any decision to act with the professional.
 
-The AI coaching is supplied by your chosen assistant; FastRamp manages the case and the context. Adaptation means reusing your feedback in later requests, not training or modifying the model.
+The AI coaching is supplied by your chosen assistant; Fast Ramp manages the case and the context. Adaptation means reusing your feedback in later requests, not training or modifying the model.
 
 ## Quick start
 
@@ -58,7 +58,7 @@ If you already have a supported Claude Code installation and are signed in with 
 python3 fastramp.py run ../my-onboarding-session --claude --send-synthetic
 ```
 
-This interactive mode sends the fictional case and recorded session to the configured Claude provider at each coaching turn and stores its response. Use `coach` instead of `run` for a single call. Use only synthetic, non-sensitive text. Review the case and session locally first. The command invokes Claude Code in restricted, non-interactive mode requesting that built-in and MCP tools, Chrome integration and session transcript persistence are disabled. This is not a security sandbox; managed settings and provider retention may still apply. If the installed CLI does not support these options or the request fails, use manual mode. See [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference). No API key is required by FastRamp itself; your Claude Code authentication, provider terms, model access and usage charges apply.
+This interactive mode sends the fictional case and recorded session to the configured Claude provider at each coaching turn and stores its response. Use `coach` instead of `run` for a single call. Use only synthetic, non-sensitive text. Review the case and session locally first. The command invokes Claude Code in restricted, non-interactive mode requesting that built-in and MCP tools, Chrome integration and session transcript persistence are disabled. This is not a security sandbox; managed settings and provider retention may still apply. If the installed CLI does not support these options or the request fails, use manual mode. See [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference). No API key is required by Fast Ramp itself; your Claude Code authentication, provider terms, model access and usage charges apply.
 
 The provider connection is optional and has been tested with a stand-in, but a live authenticated call from this standalone release has not yet been verified. The manual coaching workflow is available now. The local program does not install, sign in or configure any service.
 
@@ -90,13 +90,13 @@ python3 fastramp.py baseline ../my-onboarding-session
 python3 -m unittest discover -s tests -v
 ```
 
-For independent review, copy the review request into a separate assistant (for example, Codex in a separate session). The baseline command prints a conventional, thoughtful coaching request with the same case and learner inputs. Replay those inputs turn by turn in a fresh conversation for a fairer comparison. Do not include the FastRamp responses in that conversation.
+For independent review, copy the review request into a separate assistant (for example, Codex in a separate session). The baseline command prints a conventional, thoughtful coaching request with the same case and learner inputs. Replay those inputs turn by turn in a fresh conversation for a fairer comparison. Do not include the Fast Ramp responses in that conversation.
 
 The optional store-handler test uses Node.js: `node tests/test_store_lab.js`. The tests check local mechanics; they do not prove model quality or improved executive performance.
 
 ## Release status and limits
 
-Version 0.1 is a working tool under active development for synthetic case practice. The two original Claude Code workflows have been used in personal professional learning and executive preparation. That experience informed FastRamp AI, but is not a formal assessment of the standalone release or the three public cases.
+Version 0.1 is a working tool under active development for synthetic case practice. The two original Claude Code workflows have been used in personal professional learning and executive preparation. That experience informed Fast Ramp AI, but is not a formal assessment of the standalone release or the three public cases.
 
 | Use case | Local workflow | End-to-end human case assessment |
 |---|---|---|

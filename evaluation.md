@@ -2,7 +2,7 @@
 
 ## Evidence from prior use
 
-FastRamp AI grew out of two workflows used by its creator in Claude Code: practical AI learning and executive preparation. These are first-hand development experience, not independent user studies. The private sessions and their records are not part of this release. They inform the design but do not establish the performance of the newly packaged tool or the completion of any of the three public cases.
+Fast Ramp AI grew out of two workflows used by its creator in Claude Code: practical AI learning and executive preparation. These are first-hand development experience, not independent user studies. The private sessions and their records are not part of this release. They inform the design but do not establish the performance of the newly packaged tool or the completion of any of the three public cases.
 
 ## Checks completed for v0.1
 
@@ -28,7 +28,7 @@ These are local engineering checks, not validation of executive effectiveness.
 
 ## Optional follow-up: fair comparison
 
-For each case, choose a single model/version and comparable conditions (same case, scripted learner inputs, resources and turn budget). Run FastRamp and a fresh conventional assistant. Give the conventional assistant a thoughtful coaching instruction rather than an intentionally weak prompt. Replay the same learner input at each stage; do not expose future answers or the alternative assistant's output. Record the model/version, time and access differences.
+For each case, choose a single model/version and comparable conditions (same case, scripted learner inputs, resources and turn budget). Run Fast Ramp and a fresh conventional assistant. Give the conventional assistant a thoughtful coaching instruction rather than an intentionally weak prompt. Replay the same learner input at each stage; do not expose future answers or the alternative assistant's output. Record the model/version, time and access differences.
 
 A separate observer should score each trace without seeing which system produced it where feasible:
 
