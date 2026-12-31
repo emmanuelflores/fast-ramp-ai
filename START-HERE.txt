@@ -1,0 +1,44 @@
+FAST RAMP AI 0.2 — START HERE
+
+Fast Ramp AI helps experienced professionals learn through practical,
+fictional business situations. You don't need to know any terminal commands
+to use the guided interface.
+
+1. Unzip the download. Keep all the files together.
+2. If you don't already have Python 3.10 or later, install it from:
+   https://www.python.org/downloads/
+   No extra packages, API keys or accounts are required by Fast Ramp.
+3. Start the app:
+   Mac: double-click "Start Fast Ramp AI.command".
+   Windows: double-click "Start Fast Ramp AI.cmd".
+   If the launcher cannot open, see the fallback below.
+4. Your browser opens a local page. Leave the launcher window open.
+   Choose a situation, read the fictional case and describe what the
+   invented professional already knows. Click Save and start coaching.
+5. Copy the prepared request into a new conversation with an AI assistant
+   you already use, then paste its reply back into Fast Ramp.
+   Answer in your own words and save. Repeat as needed.
+6. Choose Home to return later, or Quit when finished. Saved work stays
+   in the "Fast Ramp AI Sessions" folder in your home directory.
+
+Use ONLY fictional information. Do not enter real employer or client data,
+personal records, credentials or confidential details. Do not share the
+local app address. The app does not contact an AI provider automatically;
+when you paste a prompt into another service, that service's terms,
+retention and costs apply. Local notes are not encrypted by this tool.
+Do not place them in a shared or synced folder if that is inappropriate.
+
+If your browser does not open automatically, copy the local address printed
+in the launcher window into a browser on the same computer.
+
+If your operating system blocks the unsigned launcher, do not disable
+security protections. You can use the following fallback instead:
+   Open a terminal in the extracted folder, then on Mac/Linux run:
+       python3 fastramp_app.py
+   On Windows run:
+       py -3 fastramp_app.py
+   (Or python fastramp_app.py if you have Python on PATH.)
+
+The launchers are convenience scripts, not signed OS installers.
+The underlying command-line tool and existing session files still work.
+See README.md for details and evaluation.md for test status and limitations.

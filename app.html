@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast Ramp AI</title>
+<style>
+:root{color-scheme:light;--ink:#172b34;--muted:#546970;--line:#dbe4e4;--paper:#fff;--canvas:#f3f7f6;--accent:#126a64;--accent-dark:#0d514c;--wash:#e6f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.wrap{width:min(1060px,calc(100% - 40px));margin:0 auto}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.45px;display:flex;align-items:center;gap:9px}
+.brand b{width:12px;height:12px;display:inline-block;background:var(--accent);border-radius:3px;transform:rotate(-12deg)}
+nav{display:flex;gap:8px;align-items:center}
+main{padding:38px 0 64px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(27px,3.8vw,40px);font-weight:700;letter-spacing:-1.4px;line-height:1.15;margin-bottom:12px}
+h2{font-size:22px;line-height:1.3;letter-spacing:-.45px;margin-bottom:14px}
+h3{font-size:18px;line-height:1.35;margin:0 0 7px}
+p{margin-bottom:14px}
+small,.muted{color:var(--muted);font-size:14px}
+button,select,textarea,input{font:inherit}
+button,.link-button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;cursor:pointer;padding:10px 16px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+button:hover,.link-button:hover{border-color:var(--accent);color:var(--accent-dark)}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover{background:var(--accent-dark);color:white}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6faea6;outline-offset:3px}
+a{color:var(--accent-dark)}
+.intro{max-width:760px;margin-bottom:24px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--paper);margin-bottom:18px}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 30px}
+.case-tile{text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:16px;padding:21px;min-height:185px;box-shadow:0 1px 2px #172b3408}
+.case-tile .muted{font-weight:400;display:block;line-height:1.5}
+.case-tile .start{font-size:14px;color:var(--accent-dark);font-weight:750;margin-top:auto}
+.session-list{display:flex;flex-direction:column;gap:8px}
+.session-button{width:100%;justify-content:space-between;text-align:left}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:20px;align-items:start}
+.layout.solo{grid-template-columns:minmax(0,720px)}
+aside .panel{padding:20px}
+textarea,input,select{width:100%;background:var(--paper);color:var(--ink);border:1px solid #bdcecc;border-radius:8px;padding:10px 12px}
+textarea{resize:vertical;min-height:126px;display:block}
+label{display:block;font-weight:650;margin:0 0 7px}
+.field{margin:0 0 14px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.note{padding:12px 15px;background:var(--wash);border:1px solid #cde6df;border-radius:9px;color:#234f49;font-size:14px;margin-bottom:18px}
+#notice{min-height:24px;margin:0 0 12px;color:var(--accent-dark);font-size:14px;font-weight:650}
+#notice.error{color:#9a342e}
+details{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}
+summary{font-weight:650;cursor:pointer;color:var(--accent-dark)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;margin:10px 0 0;font:inherit;font-size:14px;line-height:1.55;max-height:350px;overflow:auto}
+.coach-reply{background:#f6f9f8;border-left:3px solid var(--accent);padding:14px;border-radius:0 8px 8px 0;margin-bottom:24px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto}
+.history{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.history:last-child{border-bottom:0}
+.status{font-size:13px;color:var(--muted);display:block;margin-bottom:14px}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;margin:12px 0}
+.check input{width:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.case-grid,.layout,.layout.solo{grid-template-columns:1fr}.case-tile{min-height:140px}.wrap{width:calc(100% - 24px)}header .wrap{gap:10px}.brand{font-size:17px}nav button{padding:8px 11px}main{padding-top:24px}.panel{padding:18px}h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><b aria-hidden="true"></b>Fast Ramp AI</div><nav><button id="homeButton">Home</button><button id="quitButton">Quit</button></nav></div></header>
+<main class="wrap" id="main">
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="content">Opening Fast Ramp AI…</div>
+</main>
+<script nonce="__SCRIPT_NONCE__">
+"use strict";
+const content=document.getElementById("content"), notice=document.getElementById("notice");
+const endpoint=location.pathname+"api";
+let schema=null, current=null, busy=false, dirty=false;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined && text!==null)n.textContent=text;if(cls)n.className=cls;return n}
+function add(parent,...nodes){parent.append(...nodes);return parent}
+function msg(text="",error=false){notice.textContent=text;notice.className=error?"error":""}
+function btn(label,fn,primary=false){const n=el("button",label,primary?"primary":null);n.type="button";n.addEventListener("click",fn);return n}
+function clear(){content.replaceChildren();dirty=false;msg()}
+function box(title){const p=el("section",null,"panel");if(title)p.append(el("h2",title));return p}
+function detail(title,text){let p=el("details");add(p,el("summary",title),el("pre",text));return p}
+function markDraft(n){n.addEventListener("input",()=>{dirty=true});return n}
+function textArea(label,placeholder,rows=5){const wrap=el("div",null,"field"), n=markDraft(el("textarea")); n.rows=rows;n.placeholder=placeholder;n.setAttribute("aria-label",label);const id="field-"+Math.random().toString(36).slice(2);n.id=id;const l=el("label",label);l.htmlFor=id;add(wrap,l,n);return [wrap,n]}
+function confirmDiscard(){return !dirty||window.confirm("Leave without saving the text you are typing? Your earlier saved work will be kept.")}
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+async function api(action,extra={}){const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra})});const data=await r.json();if(!r.ok)throw Error(data.error||"Something went wrong.");return data}
+async function guarded(fn){if(busy)return;busy=true;try{await fn()}catch(e){msg(e.message||"Couldn't connect. Check that the Fast Ramp window is open.",true)}finally{busy=false}}
+function setView(v,saved=false){current=v;renderSession(v);if(saved)msg("Saved locally. You can close and return to this session.")}
+function change(action,extra={}){return guarded(async()=>setView(await api(action,{session:current.id,revision:current.revision,...extra}),true))}
+async function copy(text,label){try{await navigator.clipboard.writeText(text);msg(label+" copied. Paste it into your chosen AI assistant.")}catch{const t=el("textarea");t.value=text;t.setAttribute("aria-label","Copy manually");t.readOnly=true;content.prepend(t);t.select();msg("Clipboard access is unavailable. Select and copy the text manually.",true)}}
+function link(label,url){const a=el("a",label,"link-button");a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
+async function home(){if(!confirmDiscard())return;await guarded(async()=>{schema=await api("home");current=null;renderHome()})}
+function renderHome(){
+  clear();let intro=el("section",null,"intro");add(intro,el("h1","What do you need to get up to speed on?"),el("p","Choose a fictional situation and learn by working through a practical business decision."));
+  const choices=el("div",null,"case-grid");
+  for(const [key,info] of Object.entries(schema.cases)){
+    const tile=btn("",()=>guarded(async()=>setView(await api("start",{case:key}))),false);tile.className="case-tile";
+    const text=el("div");add(text,el("h3",info[0]),el("span",info[1],"muted"));add(tile,text,el("span","Start learning →","start"));choices.append(tile);
+  }
+  add(content,intro,el("div","Use invented professional backgrounds and fictional data only. Your session is saved on this computer; no AI service is contacted automatically.","note"),choices);
+  const resume=box("Continue a session"), list=el("div",null,"session-list");
+  if(schema.sessions.length===0)list.append(el("p","You haven't started a session yet.","muted"));
+  for(const s of schema.sessions){
+    const b=btn("",()=>guarded(async()=>setView(await api("open",{session:s.id}))),false);b.className="session-button";
+    const txt=el("div");add(txt,el("div",s.title),el("small",new Date(s.updated*1000).toLocaleString()+" · "+s.entries+" saved entries"));
+    add(b,txt,el("span",s.assessment==="open"?"Exercise in progress →":"Resume →","muted"));list.append(b);
+  }
+  add(resume,list,el("p","Sessions folder: "+schema.directory,"muted"));content.append(resume);
+}
+function renderSession(v){
+  clear();const intro=el("section",null,"intro");add(intro,el("h1",v.title),el("p",schema.cases[v.case][1],"muted"));content.append(intro);
+  const layout=el("div",null,v.stage==="transfer"?"layout solo":"layout"), main=el("div"), side=el("aside");
+  add(layout,main);if(v.stage!=="transfer")layout.append(side);content.append(layout);
+  if(v.stage==="transfer"){
+    const p=box("Try a new situation without coaching");
+    add(p,el("div","Complete this in your own words, without AI hints or outside assistance. The tool cannot verify independent completion. If you need help, record that honestly.","note"),el("pre",v.question));
+    const [field,n]=textArea("Your response","Explain your reasoning and whether you used any help.",8);
+    add(p,field,btn("Submit my response",()=>change("transfer",{text:n.value}),true));main.append(p);return;
+  }
+  if(v.stage==="start"){
+    const p=box("Start with what you already know");
+    add(p,el("p","Imagine an experienced professional in this scenario. What expertise would they bring, and what is unfamiliar to them? Use an invented background, not your personal information."));
+    const [field,n]=textArea("Your starting point","For example: I understand customer growth, but have not worked with subscription economics.",5);
+    add(p,field,btn("Save and start coaching",()=>change("respond",{kind:"experience",text:n.value}),true));main.append(p);
+  }else if(v.stage==="coach"){
+    const p=box("Get your next coaching question");
+    add(p,el("p","Copy the prepared request into a fresh conversation with an AI assistant you already use. Then paste its reply here."));
+    const a=el("div",null,"actions");add(a,btn("Copy coaching request",()=>copy(v.prompt,"Request"),true),link("Open ChatGPT","https://chatgpt.com/"),link("Open Claude","https://claude.ai/"));p.append(a);
+    p.append(detail("Preview the request",v.prompt));
+    const [field,n]=textArea("Paste the AI reply","Paste the assistant's reply here.",6);
+    p.append(el("div",null,"field"));add(p,field,btn("Save reply and continue",()=>change("reply",{text:n.value}),true));main.append(p);
+  }else if(v.stage==="learner"){
+    const p=box("Your turn");
+    add(p,el("div",v.coach_reply,"coach-reply"),el("p","Respond in your own words. The coach should help you think, not provide your final decision."));
+    const types=el("select");types.id="response-type";for(const [key,label] of Object.entries(schema.kinds)){const opt=el("option",label);opt.value=key;types.append(opt)}
+    const label=el("label","What are you recording?");label.htmlFor=types.id;add(p,label,types);
+    const structuredWrap=el("label",null,"check"),check=el("input");check.type="checkbox";add(structuredWrap,check,el("span","Use a structured form"));p.append(structuredWrap);
+    const fields=el("div");p.append(fields);let n=null, formFields=[];
+    function paint(){
+      fields.replaceChildren();const kind=types.value, supported=Boolean(schema.forms[kind]);
+      structuredWrap.hidden=!supported||kind==="claim";const structured=supported&&(kind==="claim"||check.checked);formFields=[];
+      if(structured){
+        const [header,names]=schema.forms[kind];
+        for(const name of names){
+          let input;
+          if(name==="Status"||name==="Type"){
+            input=el("select");const options=name==="Status"?schema.statuses:schema.gap_types;
+            const placeholder=el("option","Choose "+name.toLowerCase());placeholder.value="";input.append(placeholder);
+            for(const value of options){const option=el("option",value);option.value=value;input.append(option)}
+          }else{input=el("input");input.type="text";input.placeholder="Use unknown if not established";}
+          input.setAttribute("aria-label",name);input.id="structured-"+name.replace(/[^a-z]/gi,"").toLowerCase();markDraft(input);const l=el("label",name);l.htmlFor=input.id;
+          const w=el("div",null,"field");add(w,l,input);fields.append(w);formFields.push([name,input]);
+        }n=null;
+      }else{const [w,t]=textArea("Your response","Type your answer, observation or recommendation.",5);fields.append(w);n=t}
+    }
+    types.addEventListener("change",()=>{if(dirty&&!confirmDiscard()){types.value=types.dataset.last;return}dirty=false;types.dataset.last=types.value;check.checked=false;paint()});types.dataset.last=types.value;
+    check.addEventListener("change",()=>{if(dirty&&!confirmDiscard()){check.checked=!check.checked;return}dirty=false;paint()});paint();
+    add(p,btn("Save my response",()=>{const kind=types.value;let text;if(n)text=n.value;else text=schema.forms[kind][0]+"\n"+formFields.map(([name,input])=>name+": "+input.value).join("\n");change("respond",{kind,text})},true));main.append(p);
+  }else if(v.stage==="complete"){
+    const p=box("Your transfer exercise is submitted");
+    add(p,el("p","You have recorded your own response in a new fictional situation. Request an independent review from a fresh AI conversation; Fast Ramp does not certify competence."),btn("Copy independent review request",()=>guarded(async()=>copy((await api("review",{session:v.id})).prompt,"Review request")),true));
+    main.append(p);
+  }else{
+    const p=box("Session record is full");add(p,el("p","Review your existing work or begin a new case. Your saved entries have not been changed."),btn("Copy independent review request",()=>guarded(async()=>copy((await api("review",{session:v.id})).prompt,"Review request")),true));main.append(p)
+  }
+  const brief=box("Case and exercise");const caseBrief=detail("Read the full fictional case",v.case_text);caseBrief.open=v.stage==="start";brief.append(caseBrief);
+  if(v.case==="webmcp"){const lab=el("div",null,"actions");lab.append(link("Open store practice lab",location.pathname+"lab"));brief.append(lab)}
+  add(brief,el("p",v.count+" saved entries · "+v.limit+" maximum per session.","status"));
+  if(v.can_assess){add(brief,el("p","You recorded practice and a recommendation. You can now try a new situation without coach hints.","muted"),btn("Start independent exercise",()=>{if(confirmDiscard()&&window.confirm("Coaching pauses until you submit a response. Start the independent exercise now?"))change("assess")},true))}
+  else if(v.assessment==="not started")brief.append(el("p","The independent exercise unlocks after recording practice and your own recommendation.","muted"));
+  side.append(brief);
+  const saved=box("Saved work");if(!v.records.length)saved.append(el("p","Your first response will appear here.","muted"));
+  if(v.records.length){const d=el("details");d.append(el("summary","View session record"));for(const e of v.records){const r=el("div",null,"history");add(r,el("strong",e.role==="assistant"?"AI reply (unverified)":schema.kinds[e.kind]||e.kind),el("div",e.text));d.append(r)}saved.append(d)}
+  const adv=el("details");adv.append(el("summary","Review and comparison"));add(adv,el("p","Copy a separate review or fair-comparison request.","muted"),btn("Copy review request",()=>guarded(async()=>copy((await api("review",{session:v.id})).prompt,"Review request"))),btn("Copy comparison request",()=>guarded(async()=>copy((await api("baseline",{session:v.id})).prompt,"Comparison request"))));saved.append(adv);side.append(saved);
+}
+document.getElementById("homeButton").addEventListener("click",home);
+document.getElementById("quitButton").addEventListener("click",()=>{if(!confirmDiscard())return;guarded(async()=>{await api("quit");clear();content.append(el("h1","Fast Ramp AI is closed"),el("p","Your saved work remains on this computer. Reopen the launcher to continue."));document.querySelector("nav").hidden=true})});
+home();
+</script>
+</body>
+</html>
