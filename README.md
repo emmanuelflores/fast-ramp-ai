@@ -10,6 +10,10 @@ Rather than simply providing answers, Fast Ramp AI encourages professionals to c
 
 I built Fast Ramp AI after using AI in my own professional learning and executive preparation. I believe learning is an iterative process: asking questions, exploring answers, applying what we learn and adapting our understanding through experience. This project brings that philosophy into practice.
 
+## Development roadmap
+
+The current release remains v0.2. See the [public roadmap](ROADMAP.md), [feature backlog](BACKLOG.md) and [proposed Release 0.3 plan](RELEASE-0.3-PLAN.md) for planned improvements and validation gates. These are planning documents, not claims of implemented capabilities or a new release.
+
 ## Who it is for
 
 Experienced executives, consultants and professionals who need to learn while delivering. The tool does not assume that seniority proves knowledge of an unfamiliar domain.
